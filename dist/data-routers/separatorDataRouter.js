@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 export const separatorDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);
     return {

@@ -1,5 +1,5 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
-import { getColumnsLayout } from "../shared/utils";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
+import { getColumnsLayout } from "../shared/utils.js";
 export const columnsDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);
     const { context: { parent }, innerBlocks, attrs: { isStackedOnMobile, style: { spacing: { margin } = {} } = {} } = {}, } = block;

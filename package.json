@@ -2,7 +2,8 @@
   "name": "@cloakwp/block-data-routers",
   "version": "0.1.6",
   "description": "A collection of DataRouter functions to accompany all @cloakwp/blocks-{framework} packages.",
-  "main": "dist/index",
+  "type": "module",
+  "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
@@ -13,12 +14,13 @@
     "./utils": {
       "require": "./dist/shared/utils.js",
       "import": "./dist/shared/utils.js",
-      "types": "./dist/shared/*.d.ts"
+      "types": "./dist/shared/utils.d.ts"
     }
   },
   "scripts": {
     "dev": "tsc -p tsconfig.json -w --preserveWatchOutput",
     "build": "npm run build-ts",
+    "test": "npm run build && node --test test/*.test.mjs",
     "build-ts": "tsc -p tsconfig.json",
     "clean": "rm -rf .turbo && rm -rf dist",
     "clean:modules": "rm -rf node_modules",
@@ -60,8 +62,8 @@
   "peerDependencies": {
     "@cloakui/styles": ">= 0.3.x",
     "@cloakui/utils": ">= 0.1.x",
-    "@cloakwp/container": ">= 0.1.0",
-    "cloakwp": ">= 0.6.x"
+    "@cloakwp/container": "workspace:^",
+    "cloakwp": ">=0.7.0 <1"
   },
   "publishConfig": {
     "access": "public"

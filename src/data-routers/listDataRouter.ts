@@ -1,4 +1,5 @@
-import { wpBlockFunctionalStyles, type WPDataRouter } from "cloakwp/blocks";
+import type { WPDataRouter } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 import { type TTypographyListProps } from "@cloakui/types";
 
 export const listDataRouter: WPDataRouter<TTypographyListProps> = (

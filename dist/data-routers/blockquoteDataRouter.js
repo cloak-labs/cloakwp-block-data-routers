@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 export const blockquoteDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);
     const { attrs: { citation, className } = {} } = block;

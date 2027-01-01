@@ -1,4 +1,5 @@
-import { wpBlockFunctionalStyles, type WPDataRouter } from "cloakwp/blocks";
+import type { WPDataRouter } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 import { ContentSourceRegistry } from "cloakwp/cms";
 import { splitClassNamesStartingWith } from "@cloakui/utils";
 import { cx } from "@cloakui/styles";
@@ -55,9 +56,13 @@ export const imageDataRouter: WPDataRouter<TImageProps> = (
   );
 
   return {
-    src: url.startsWith("/")
-      ? ContentSourceRegistry.get("wp")?.getActiveUrl() + url
-      : url,
+    src:
+      typeof url === "string" &&
+      url.startsWith("/") &&
+      !url.startsWith("//") &&
+      ContentSourceRegistry.has("wp")
+        ? ContentSourceRegistry.get("wp").getActiveUrl().replace(/\/+$/, "") + url
+        : url,
     href,
     width: positiveDimension(width) ?? positiveDimension(intrinsicWidth) ?? 800,
     height:

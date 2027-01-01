@@ -1,5 +1,6 @@
 // import { excludeClassNamesStartingWith } from "@cloakui/utils";
-import { WPDataRouter, wpBlockFunctionalStyles } from "cloakwp/blocks";
+import type { WPDataRouter } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 
 export const buttonDataRouter: WPDataRouter = (block) => {
   const { classes, styles } = wpBlockFunctionalStyles(block);
