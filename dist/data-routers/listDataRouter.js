@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 export const listDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);
     const { attrs: { ordered, values } = {}, context: { parent }, } = block;

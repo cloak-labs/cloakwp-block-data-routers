@@ -1,5 +1,6 @@
-import { wpBlockFunctionalStyles, type WPDataRouter } from "cloakwp/blocks";
-import { getColumnsLayout } from "../shared/utils";
+import type { WPDataRouter } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
+import { getColumnsLayout } from "../shared/utils.js";
 import { type GenericParentComponentWithCx } from "@cloakui/types";
 
 export const columnsDataRouter: WPDataRouter<GenericParentComponentWithCx> = (

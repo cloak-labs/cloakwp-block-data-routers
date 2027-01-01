@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 import { cx } from "@cloakui/styles";
 export const groupDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);

@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 export const htmlDataRouter = (block) => {
     const { styles } = wpBlockFunctionalStyles(block);
     const { rendered } = block;

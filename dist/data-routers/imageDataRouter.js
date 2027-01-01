@@ -1,4 +1,4 @@
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 import { ContentSourceRegistry } from "cloakwp/cms";
 import { splitClassNamesStartingWith } from "@cloakui/utils";
 import { cx } from "@cloakui/styles";
@@ -26,8 +26,11 @@ export const imageDataRouter = (block) => {
     const fullHeightViaClass = classes.includes("h-full");
     const [remainingClasses, marginClasses] = splitClassNamesStartingWith(classes, ["mb-", "md:mb-", "lg:mb-", "mt-", "md:mt-", "lg:mt-"]);
     return {
-        src: url.startsWith("/")
-            ? ContentSourceRegistry.get("wp")?.getActiveUrl() + url
+        src: typeof url === "string" &&
+            url.startsWith("/") &&
+            !url.startsWith("//") &&
+            ContentSourceRegistry.has("wp")
+            ? ContentSourceRegistry.get("wp").getActiveUrl().replace(/\/+$/, "") + url
             : url,
         href,
         width: positiveDimension(width) ?? positiveDimension(intrinsicWidth) ?? 800,

@@ -1,5 +1,4 @@
-// import { excludeClassNamesStartingWith } from "@cloakui/utils";
-import { wpBlockFunctionalStyles } from "cloakwp/blocks";
+import { wpBlockFunctionalStyles } from "cloakwp/blocks/functional-styles";
 export const buttonDataRouter = (block) => {
     const { classes, styles } = wpBlockFunctionalStyles(block);
     // remove bg-* and text-* classes from computed classes, because the button `variant` prop will handle applying these classes
